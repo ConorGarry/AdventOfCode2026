@@ -1,20 +1,22 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+    fun entries(input: List<String>): MutableSet<MutableMap.MutableEntry<Int, Int>> {
+        val countMap = mutableMapOf<Int, Int>()
+        input.map { it.toInt() }.forEach {
+            countMap[it] = countMap.getOrDefault(it, 0) + 1
+        }
+        return countMap.entries
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
+    fun part1(input: List<String>): Int =
+        entries(input).sortedByDescending { it.value }.take(3).let { (a, b, c) ->
+            a.key * b.key * c.key
+        }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    fun part2(input: List<String>): Int =
+        entries(input).sortedBy { it.value }.take(3).let { (a, b, c) ->
+            a.key * b.key * c.key
+        }
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
     val input = readInput("Day01")
     part1(input).println()
     part2(input).println()
